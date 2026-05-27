@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white"><h3>✏️ Editar Pedido</h3></div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Cliente</label>
+                        <select name="cliente_id" class="form-select" required>
+                            {% for c in clientes %}
+                            <option value="{{ c.id }}" {% if c.id == pedido.cliente_id %}selected{% endif %}>{{ c.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Producto</label>
+                        <select name="producto_id" class="form-select" required>
+                            {% for p in productos %}
+                            <option value="{{ p.id }}" {% if p.id == pedido.producto_id %}selected{% endif %}>{{ p.nombre }} - ${{ p.precio }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Cambiar producto ajustará el stock automáticamente</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">💾 Actualizar</button>
+                    <a href="{{ url_for('bp_pedidos.index') }}" class="btn btn-secondary">Volver</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white"><h3>➕ Nuevo Pedido</h3></div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Cliente</label>
+                        <select name="cliente_id" class="form-select" required>
+                            <option value="">Seleccione</option>
+                            {% for c in clientes %}
+                            <option value="{{ c.id }}">{{ c.nombre }} ({{ c.telefono }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Producto</label>
+                        <select name="producto_id" class="form-select" required>
+                            <option value="">Seleccione</option>
+                            {% for p in productos %}
+                            <option value="{{ p.id }}">{{ p.nombre }} - Stock: {{ p.stock }} - Precio: ${{ p.precio }}</option>
+                            {% endfor %}
+                        </select>
+                        <small class="text-muted">Cada pedido consume 1 unidad del producto</small>
+                    </div>
+                    <button type="submit" class="btn btn-success">💾 Crear Pedido</button>
+                    <a href="{{ url_for('bp_pedidos.index') }}" class="btn btn-secondary">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

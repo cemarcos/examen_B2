@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h3>🛒 Listado de Pedidos</h3>
+        <a href="{{ url_for('bp_pedidos.create') }}" class="btn btn-primary">+ Nuevo Pedido</a>
+    </div>
+    <div class="card-body">
+        <table class="table table-striped table-bordered">
+            <thead>
+                <tr><th>ID</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for ped in pedidos %}
+                <tr>
+                    <td>{{ ped.id }}</td>
+                    <td>{{ ped.fecha.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>{{ ped.cliente.nombre }}</td>
+                    <td>{{ ped.producto.nombre }}</td>
+                    <td>${{ ped.monto }}</td>
+                    <td>
+                        <a href="{{ url_for('bp_pedidos.edit', id=ped.id) }}" class="btn btn-sm btn-warning">✏️ Editar</a>
+                        <a href="{{ url_for('bp_pedidos.delete', id=ped.id) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar pedido?')">🗑️ Eliminar</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No hay pedidos registrados</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
